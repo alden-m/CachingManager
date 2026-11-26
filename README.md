@@ -1,46 +1,44 @@
-# Caching Manager (.NET CORE 2.0)
+# Caching Manager (.NET Core 2.0)
 
-It's a wrapper library for [Microsoft.Extensions.Caching.Memory.MemoryCache] targeting .net core 2.0, allow you to create multiple instances from MemoryCache Type and keep them all under your control in a centralized-place which is CacheManager.
-
+A wrapper library for `Microsoft.Extensions.Caching.Memory.MemoryCache` targeting .NET Core 2.0. It lets you create multiple `MemoryCache` instances and manage them all in one central place: `CacheManager`.
 
 ## Build Server
 
- [![Build status](https://ci.appveyor.com/api/projects/status/a3uxxqdk0e6incv1?svg=true)](https://ci.appveyor.com/project/almez/cachingmanager-kw9tl)
-
+[![Build status](https://ci.appveyor.com/api/projects/status/a3uxxqdk0e6incv1?svg=true)](https://ci.appveyor.com/project/almez/cachingmanager-kw9tl)
 
 ## NuGet Package
 
-This project is available as NuGet package being updated after each successfull build (continuous integration).
+Available as a NuGet package, updated after each successful build (continuous integration).
 
-You can navigate to NuGet link  https://www.nuget.org/packages/CachingManager
-
-You can also install to your project as simple as :
+Package: https://www.nuget.org/packages/CachingManager
 
 ```
 PM> Install-Package CachingManager
 ```
 
+## Quick Start
 
- ## Kick-start
+### Create a new cache instance
 
- * ##### How to create new cache instance
- ```
- using CachingManager;
- 
- var cache = CacheFactory.CreateCache<User, int>("Users cache", 10 * 1024);
- ```
- 
-* ##### How to cache and retreive an object
- ```
- var user = new User() {Id = 10, Name = "Alden" };
- 
- cache[user.Id] = user;
- 
- var cachedCopy = cache[user.Id];
-  ```
-  
-* ##### How to get list of existing caches.
- ```
+```csharp
+using CachingManager;
+
+var cache = CacheFactory.CreateCache<User, int>("Users cache", 10 * 1024);
+```
+
+### Cache and retrieve an object
+
+```csharp
+var user = new User() { Id = 10, Name = "Alden" };
+
+cache[user.Id] = user;
+
+var cachedCopy = cache[user.Id];
+```
+
+### List existing caches
+
+```csharp
 List<ICache> caches = CacheManager.Instance.ListCaches();
 
 foreach (var cache in caches)
@@ -48,17 +46,26 @@ foreach (var cache in caches)
     // clear cache
     cache.Clear();
 
-    //cache properties
+    // cache properties
     string name = cache.Name;
     long sizeLimit = cache.SizeLimit;
 }
-  ```
-  
-* ##### How to clear all caches
- ```
- CacheManager.Instance.ClearAll();
- ```
+```
 
-## Contribute to this repository
-Feel free to contribute to this repository, you can reach me out by the email eng.ngmalden@gmail.com
+### Clear all caches
 
+```csharp
+CacheManager.Instance.ClearAll();
+```
+
+## Contributing
+
+Contributions are welcome. You can reach me at [me@aldenmenzalji.com](mailto:me@aldenmenzalji.com).
+
+## Author
+
+* **Alden** - [https://github.com/alden-m](https://github.com/alden-m)
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
